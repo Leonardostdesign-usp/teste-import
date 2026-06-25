@@ -1,0 +1,37 @@
+export const primitives = {
+  black: "#000000",
+  white: "#ffffff",
+  
+  brand900: "#00105c",
+  brand850: "#08218a",
+  brand800: "#293ca0",
+  brand700: "#4355b9",
+  brand600: "#5d6fd4",
+  brand500: "#7789f0",
+  brand400: "#97a5ff",
+  brand300: "#bac3ff",
+  brand200: "#dee0ff",
+  brand100: "#f0efff",
+
+  secondary900: "#400010",
+  secondary850: "#670020",
+  secondary800: "#910030",
+  secondary700: "#bd0041",
+  secondary600: "#ec0053",
+  secondary500: "#ff4f72",
+  secondary400: "#ff8797",
+  secondary300: "#ffb2ba",
+  secondary200: "#ffd9dc",
+  secondary100: "#ffeced",
+
+  gray900: "#1a1c1c",
+  gray850: "#2f3131",
+  gray800: "#464747",
+  gray700: "#5e5e5f",
+  gray600: "#777777",
+  gray500: "#909191",
+  gray400: "#ababab",
+  gray300: "#c7c6c6",
+  gray200: "#e3e2e2",
+  gray100: "#f1f0f0"
+};
