@@ -2,10 +2,10 @@ import { primitives } from './primitives.js';
 
 export const semanticTokens = {
   background: {
-    default: "#faf9f9", // Soft background matching design
+    default: "#faf9f9", // Background suave
     surface: primitives.white,
     subtle: primitives.gray100,
-    footer: "#efeeed", // Dedicated footer background in design
+    footer: "#efeeed", // Cor dedicada ao background do footer
   },
   text: {
     primary: primitives.gray900,

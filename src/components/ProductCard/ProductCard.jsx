@@ -1,9 +1,7 @@
 import React from 'react';
 import { Box, Card, CardContent, CardMedia, Typography, IconButton, useTheme } from '@mui/material';
 import StarIcon from '@mui/icons-material/Star';
-import FavoriteIcon from '@mui/icons-material/Favorite';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { styled } from '@mui/material/styles';
 
 const StyledCard = styled(Card)(({ theme }) => ({
@@ -27,64 +25,6 @@ const ImageContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-}));
-
-const BadgeLeft = styled(Box, { shouldForwardProp: (prop) => prop !== 'type' })(({ theme, type }) => ({
-  position: 'absolute',
-  left: '8px',
-  top: '8px',
-  backgroundColor: type === 'new' ? theme.palette.secondary.main : theme.palette.primary.main,
-  color: theme.palette.primary.contrastText,
-  padding: '4px 8px',
-  borderRadius: '12px',
-  zIndex: 3,
-  boxShadow: '0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1)',
-  '& p': {
-    margin: 0,
-    fontSize: '10px',
-    fontWeight: 700,
-    letterSpacing: '1.5px',
-    lineHeight: '16px',
-    textTransform: 'uppercase',
-  }
-}));
-
-const FavoriteButton = styled(IconButton)(({ theme }) => ({
-  position: 'absolute',
-  right: '8px',
-  top: '8px',
-  width: '40px',
-  height: '40px',
-  borderRadius: '50%',
-  backgroundColor: 'rgba(255, 255, 255, 0.8)',
-  backdropFilter: 'blur(4px)',
-  zIndex: 3,
-  color: '#454652',
-  boxShadow: '0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1)',
-  transition: 'background-color 0.2s, transform 0.2s',
-  '&:hover': {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    transform: 'scale(1.05)',
-  },
-}));
-
-const BottomBadge = styled(Box)(({ theme }) => ({
-  position: 'absolute',
-  right: '8px',
-  bottom: '8px',
-  backgroundColor: 'rgba(227, 226, 226, 0.9)',
-  backdropFilter: 'blur(4px)',
-  padding: '4px 8px',
-  borderRadius: '2px',
-  zIndex: 3,
-  '& p': {
-    margin: 0,
-    fontSize: '12px',
-    fontWeight: 700,
-    letterSpacing: '0.4px',
-    lineHeight: '16px',
-    color: '#1a1c1c',
-  }
 }));
 
 const CartButton = styled(IconButton)(({ theme }) => ({
@@ -113,11 +53,7 @@ export default function ProductCard({
   originalPrice,
   rating,
   image,
-  isNew,
   isBestSeller,
-  limitedEdition,
-  isFavorite,
-  onFavoriteToggle,
   onAddToCart
 }) {
   const theme = useTheme();
@@ -126,35 +62,24 @@ export default function ProductCard({
     <StyledCard>
       {/* Image Area */}
       <ImageContainer>
-        {isNew && (
-          <BadgeLeft type="new">
-            <Typography><p>NEW</p></Typography>
-          </BadgeLeft>
-        )}
         {isBestSeller && (
-          <BadgeLeft type="bestSeller">
-            <Typography><p>BEST SELLER</p></Typography>
-          </BadgeLeft>
-        )}
-
-        <FavoriteButton 
-          aria-label="favorite"
-          onClick={(e) => {
-            e.stopPropagation();
-            onFavoriteToggle(id);
-          }}
-        >
-          {isFavorite ? (
-            <FavoriteIcon sx={{ color: theme.palette.secondary.main, fontSize: '20px' }} />
-          ) : (
-            <FavoriteBorderIcon sx={{ fontSize: '20px' }} />
-          )}
-        </FavoriteButton>
-
-        {limitedEdition && (
-          <BottomBadge>
-            <Typography><p>Limited Edition</p></Typography>
-          </BottomBadge>
+          <Box
+            sx={{
+              position: 'absolute',
+              left: '8px',
+              top: '8px',
+              backgroundColor: 'primary.main',
+              color: 'primary.contrastText',
+              padding: '4px 8px',
+              borderRadius: '12px',
+              zIndex: 3,
+              boxShadow: '0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1)',
+            }}
+          >
+            <Typography sx={{ margin: 0, fontSize: '10px', fontWeight: 700, letterSpacing: '1.5px', lineHeight: '16px', textTransform: 'uppercase', color: 'inherit' }}>
+              BEST SELLER
+            </Typography>
+          </Box>
         )}
 
         <CardMedia
@@ -198,7 +123,7 @@ export default function ProductCard({
           >
             {name}
           </Typography>
-          
+
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px', shrink: 0, mt: '2px' }}>
             <StarIcon sx={{ color: '#ffb300', fontSize: '15px' }} />
             <Typography
@@ -268,7 +193,7 @@ export default function ProductCard({
               onAddToCart(id);
             }}
           >
-            <ShoppingCartOutlinedIcon sx={{ fontSize: '20px' }} />
+            <FavoriteBorderIcon sx={{ fontSize: '20px' }} />
           </CartButton>
         </Box>
       </CardContent>

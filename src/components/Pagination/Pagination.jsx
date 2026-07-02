@@ -3,10 +3,10 @@ import { Box, Pagination as MuiPagination } from '@mui/material';
 
 export default function Pagination({ page, count, onChange }) {
   return (
-    <Box 
-      sx={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
+    <Box
+      sx={{
+        display: 'flex',
+        justifyContent: 'center',
         pt: '40px',
         pb: '8px',
         width: '100%'

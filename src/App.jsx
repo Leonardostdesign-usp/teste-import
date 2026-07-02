@@ -128,8 +128,8 @@ export default function App() {
 
     if (searchVal.trim() !== '') {
       const query = searchVal.toLowerCase();
-      result = result.filter(p => 
-        p.name.toLowerCase().includes(query) || 
+      result = result.filter(p =>
+        p.name.toLowerCase().includes(query) ||
         p.description.toLowerCase().includes(query)
       );
     }
@@ -176,10 +176,10 @@ export default function App() {
 
       {/* Main Content Area */}
       <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', pt: '80px', pb: '32px' }}>
-        <Box 
-          sx={{ 
-            width: '100%', 
-            maxWidth: '1280px', 
+        <Box
+          sx={{
+            width: '100%',
+            maxWidth: '1280px',
             px: '24px',
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', md: 'repeat(12, 1fr)' },
@@ -202,28 +202,28 @@ export default function App() {
 
           {/* Right Column: Grid and Pagination */}
           <Box sx={{ gridColumn: { xs: 'span 12', md: 'span 9' }, display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            
+
             {/* Header section of products grid */}
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px' }}>
               <Box>
-                <Typography 
-                  variant="h2" 
-                  sx={{ 
-                    fontSize: '24px', 
-                    fontWeight: 700, 
-                    lineHeight: '32px', 
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontSize: '24px',
+                    fontWeight: 700,
+                    lineHeight: '32px',
                     color: '#1a1c1c',
-                    fontFamily: 'Roboto' 
+                    fontFamily: 'Roboto'
                   }}
                 >
                   Premium Electronics
                 </Typography>
-                <Typography 
-                  sx={{ 
-                    fontSize: '14px', 
-                    color: '#454652', 
-                    lineHeight: '20px', 
-                    fontFamily: 'Roboto' 
+                <Typography
+                  sx={{
+                    fontSize: '14px',
+                    color: '#454652',
+                    lineHeight: '20px',
+                    fontFamily: 'Roboto'
                   }}
                 >
                   {displayedRangeText}
@@ -314,8 +314,8 @@ export default function App() {
         onClose={() => setSnackbar(prev => ({ ...prev, open: false }))}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
       >
-        <Alert 
-          onClose={() => setSnackbar(prev => ({ ...prev, open: false }))} 
+        <Alert
+          onClose={() => setSnackbar(prev => ({ ...prev, open: false }))}
           severity={snackbar.severity}
           variant="filled"
           sx={{ width: '100%', borderRadius: '4px' }}
