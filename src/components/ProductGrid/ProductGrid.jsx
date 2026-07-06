@@ -2,23 +2,23 @@ import React from 'react';
 import { Grid, Box, Typography } from '@mui/material';
 import ProductCard from '../ProductCard/ProductCard.jsx';
 
-export default function ProductGrid({ products, onFavoriteToggle, onAddToCart }) {
+export default function ProductGrid({ products, onAddToCart }) {
   if (products.length === 0) {
     return (
-      <Box 
-        sx={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
           py: '80px',
           width: '100%'
         }}
       >
-        <Typography 
-          variant="h6" 
-          sx={{ 
-            color: 'text.secondary', 
+        <Typography
+          variant="h6"
+          sx={{
+            color: 'text.secondary',
             fontWeight: 500,
             mb: 1
           }}
@@ -33,11 +33,11 @@ export default function ProductGrid({ products, onFavoriteToggle, onAddToCart })
   }
 
   return (
-    <Grid 
-      container 
-      spacing="24px" 
-      sx={{ 
-        width: '100%', 
+    <Grid
+      container
+      spacing="24px"
+      sx={{
+        width: '100%',
         margin: 0,
         '& .MuiGrid-item': {
           paddingLeft: '24px',
@@ -46,11 +46,11 @@ export default function ProductGrid({ products, onFavoriteToggle, onAddToCart })
       }}
     >
       {products.map((product) => (
-        <Grid 
-          item 
-          key={product.id} 
-          xs={12} 
-          sm={6} 
+        <Grid
+          item
+          key={product.id}
+          xs={12}
+          sm={6}
           md={4}
           sx={{ display: 'flex' }}
         >
@@ -63,11 +63,6 @@ export default function ProductGrid({ products, onFavoriteToggle, onAddToCart })
             originalPrice={product.originalPrice}
             rating={product.rating}
             image={product.image}
-            isNew={product.isNew}
-            isBestSeller={product.isBestSeller}
-            limitedEdition={product.limitedEdition}
-            isFavorite={product.isFavorite}
-            onFavoriteToggle={onFavoriteToggle}
             onAddToCart={onAddToCart}
           />
         </Grid>

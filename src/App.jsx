@@ -18,9 +18,9 @@ export default function App() {
   const [selectedRating, setSelectedRating] = useState(4); // Default rating 4 & up checked
   const [searchVal, setSearchVal] = useState('');
   const [cartCount, setCartCount] = useState(3); // Default cart badge count
-  const [favorites, setFavorites] = useState(['p1']); // Streamline Pro X Headphones starts with favorite
+
   const [currentPage, setCurrentPage] = useState(1);
-  const [sortBy, setSortBy] = useState('Newest Arrivals');
+  const [sortBy, setSortBy] = useState('Price: Low to High');
   const [sortAnchorEl, setSortAnchorEl] = useState(null);
 
   // Snackbar Notification State
@@ -40,18 +40,6 @@ export default function App() {
   };
 
   // Interactions State modifiers
-  const handleFavoriteToggle = (id) => {
-    const isFav = favorites.includes(id);
-    const updatedFavs = isFav ? favorites.filter(favId => favId !== id) : [...favorites, id];
-    setFavorites(updatedFavs);
-
-    const productName = products.find(p => p.id === id)?.name || 'Product';
-    setSnackbar({
-      open: true,
-      message: isFav ? `Removed ${productName} from favorites` : `Added ${productName} to favorites!`,
-      severity: 'info'
-    });
-  };
 
   const handleAddToCart = (id) => {
     setCartCount(prev => prev + 1);
@@ -111,10 +99,7 @@ export default function App() {
   // Filtered & Sorted Products calculation
   const filteredAndSortedProducts = useMemo(() => {
     // 1. Filter
-    let result = products.map(product => ({
-      ...product,
-      isFavorite: favorites.includes(product.id)
-    }));
+    let result = [...products];
 
     if (selectedCategories.length > 0) {
       result = result.filter(p => selectedCategories.includes(p.category));
@@ -135,9 +120,7 @@ export default function App() {
     }
 
     // 2. Sort
-    if (sortBy === 'Newest Arrivals') {
-      result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
-    } else if (sortBy === 'Price: Low to High') {
+    if (sortBy === 'Price: Low to High') {
       result.sort((a, b) => a.price - b.price);
     } else if (sortBy === 'Price: High to Low') {
       result.sort((a, b) => b.price - a.price);
@@ -146,7 +129,7 @@ export default function App() {
     }
 
     return result;
-  }, [products, selectedCategories, priceRange, selectedRating, searchVal, sortBy, favorites]);
+  }, [products, selectedCategories, priceRange, selectedRating, searchVal, sortBy]);
 
   // Pagination calculation
   const ITEMS_PER_PAGE = 6;
@@ -267,9 +250,7 @@ export default function App() {
                     }
                   }}
                 >
-                  <MenuItem onClick={() => handleSortClose('Newest Arrivals')} selected={sortBy === 'Newest Arrivals'}>
-                    Newest Arrivals
-                  </MenuItem>
+
                   <MenuItem onClick={() => handleSortClose('Price: Low to High')} selected={sortBy === 'Price: Low to High'}>
                     Price: Low to High
                   </MenuItem>
@@ -287,7 +268,6 @@ export default function App() {
             <Box sx={{ minHeight: '400px', display: 'flex' }}>
               <ProductGrid
                 products={paginatedProducts}
-                onFavoriteToggle={handleFavoriteToggle}
                 onAddToCart={handleAddToCart}
               />
             </Box>

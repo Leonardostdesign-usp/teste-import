@@ -3,26 +3,36 @@ import { semanticTokens } from './semantic.js';
 import { typography } from './typography.js';
 
 const theme = createTheme({
-  palette: {
+  palette: { //Dá pra eu trocar tudo aqui pelos primitives e foda-se
     primary: {
       main: semanticTokens.action.primary,
-      contrastText: semanticTokens.text.inverse,
-    },
-    secondary: {
-      main: semanticTokens.text.sale,
-      contrastText: semanticTokens.text.inverse,
+      //contrastText: semanticTokens.text.inverse,
     },
     background: {
       default: semanticTokens.background.default,
       paper: semanticTokens.background.surface,
-      footer: semanticTokens.background.footer,
+      subtle: semanticTokens.background.subtle,
+      disabled: semanticTokens.background.disabled,
+      highlight: semanticTokens.background.highlight,
+    },
+    border: {
+      subtle: semanticTokens.border.subtle,
+      default: semanticTokens.border.default,
+      strong: semanticTokens.border.strong,
     },
     text: {
       primary: semanticTokens.text.primary,
       secondary: semanticTokens.text.secondary,
       muted: semanticTokens.text.muted,
-      disabled: semanticTokens.text.disabled,
-      sale: semanticTokens.text.sale,
+      inverse: semanticTokens.text.inverse,
+      promotion: semanticTokens.text.promotion,
+    },
+    action: {
+      primary: semanticTokens.action.primary,
+      primaryHover: semanticTokens.action.primaryHover,
+      primaryPressed: semanticTokens.action.primaryPressed,
+      secondary: semanticTokens.action.secondary,
+      secondaryHover: semanticTokens.action.secondaryHover,
     },
     divider: semanticTokens.border.subtle,
   },

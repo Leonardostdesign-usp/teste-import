@@ -1,6 +1,5 @@
 import React from 'react';
 import { Box, Card, CardContent, CardMedia, Typography, IconButton, useTheme } from '@mui/material';
-import StarIcon from '@mui/icons-material/Star';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { styled } from '@mui/material/styles';
 
@@ -19,7 +18,7 @@ const StyledCard = styled(Card)(({ theme }) => ({
 
 const ImageContainer = styled(Box)(({ theme }) => ({
   height: '256px',
-  backgroundColor: '#f4f3f3',
+  backgroundColor: theme.palette.background.subtle,
   position: 'relative',
   overflow: 'hidden',
   display: 'flex',
@@ -27,17 +26,18 @@ const ImageContainer = styled(Box)(({ theme }) => ({
   justifyContent: 'center',
 }));
 
+
 const CartButton = styled(IconButton)(({ theme }) => ({
   width: '40px',
   height: '40px',
   borderRadius: '2px',
-  backgroundColor: theme.palette.primary.main,
-  color: theme.palette.primary.contrastText,
+  backgroundColor: theme.palette.action.disabled,
+  color: theme.palette.text.inverse,
   boxShadow: '0px 1px 1px rgba(0,0,0,0.05)',
   transition: 'background-color 0.2s, transform 0.2s',
   '&:hover': {
-    backgroundColor: theme.palette.primary.dark,
-    transform: 'scale(1.05)',
+    backgroundColor: theme.palette.action.disabled,
+    transform: 'none',
   },
   '&:active': {
     transform: 'scale(0.95)',
@@ -53,35 +53,14 @@ export default function ProductCard({
   originalPrice,
   rating,
   image,
-  isBestSeller,
-  onAddToCart
+  onAddToCart,
 }) {
   const theme = useTheme();
 
   return (
     <StyledCard>
-      {/* Image Area */}
+      {/* Área da imagem */}
       <ImageContainer>
-        {isBestSeller && (
-          <Box
-            sx={{
-              position: 'absolute',
-              left: '8px',
-              top: '8px',
-              backgroundColor: 'primary.main',
-              color: 'primary.contrastText',
-              padding: '4px 8px',
-              borderRadius: '12px',
-              zIndex: 3,
-              boxShadow: '0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -2px rgba(0,0,0,0.1)',
-            }}
-          >
-            <Typography sx={{ margin: 0, fontSize: '10px', fontWeight: 700, letterSpacing: '1.5px', lineHeight: '16px', textTransform: 'uppercase', color: 'inherit' }}>
-              BEST SELLER
-            </Typography>
-          </Box>
-        )}
-
         <CardMedia
           component="img"
           image={image}
@@ -94,7 +73,7 @@ export default function ProductCard({
         />
       </ImageContainer>
 
-      {/* Card Content Area */}
+      {/* Área de conteúdo */}
       <CardContent
         sx={{
           padding: '16px',
@@ -104,7 +83,7 @@ export default function ProductCard({
           '&:last-child': { paddingBottom: '16px' },
         }}
       >
-        {/* Title and Rating Row */}
+        {/* Título e avaliação */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: '8px' }}>
           <Typography
             variant="h6"
@@ -112,7 +91,7 @@ export default function ProductCard({
               fontWeight: 700,
               fontSize: '16px',
               lineHeight: '20px',
-              color: '#1a1c1c',
+              color: theme.palette.text.primary,
               fontFamily: 'Roboto',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -125,7 +104,6 @@ export default function ProductCard({
           </Typography>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px', shrink: 0, mt: '2px' }}>
-            <StarIcon sx={{ color: '#ffb300', fontSize: '15px' }} />
             <Typography
               sx={{
                 fontSize: '12px',
@@ -139,7 +117,7 @@ export default function ProductCard({
           </Box>
         </Box>
 
-        {/* Description */}
+        {/* Descrição */}
         <Typography
           variant="body1"
           sx={{
@@ -151,27 +129,26 @@ export default function ProductCard({
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             display: '-webkit-box',
-            WebkitLineClamp: 2,
+            WebkitLineClamp: 1,
             WebkitBoxOrient: 'vertical',
           }}
         >
           {description}
         </Typography>
 
-        {/* Price and Cart Row */}
+        {/* Preço e botão */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 'auto' }}>
           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
             {originalPrice && (
               <Typography
                 sx={{
-                  textDecoration: 'line-through',
                   color: theme.palette.text.muted,
                   fontSize: '12px',
                   lineHeight: '16px',
                   fontWeight: 400,
                 }}
               >
-                ${originalPrice}
+                Promoção
               </Typography>
             )}
             <Typography
@@ -179,15 +156,15 @@ export default function ProductCard({
                 fontWeight: 700,
                 fontSize: '20px',
                 lineHeight: '30px',
-                color: originalPrice ? theme.palette.text.sale : theme.palette.primary.main,
+                color: theme.palette.text.promotion,
               }}
             >
-              ${price.toFixed(2)}
+              R${price.toFixed(2)}
             </Typography>
           </Box>
 
+          {/* Botão */}
           <CartButton
-            aria-label="add to cart"
             onClick={(e) => {
               e.stopPropagation();
               onAddToCart(id);

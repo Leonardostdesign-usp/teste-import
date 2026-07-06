@@ -1,25 +1,24 @@
-import { primitives } from './primitives.js';
+import { primitives } from "./primitives.js";
 
 export const semanticTokens = {
   background: {
-    default: "#faf9f9", // Background suave
+    default: primitives.brand50, // Background suave
     surface: primitives.white,
     subtle: primitives.gray100,
-    footer: "#efeeed", // Cor dedicada ao background do footer
+    highlight: primitives.red,
   },
   text: {
     primary: primitives.gray900,
-    secondary: "#454652", // Close to gray800/gray700 in figma code
-    muted: "#757684", // Gray text for subtitles/struck-through prices
-    disabled: primitives.gray400,
+    secondary: primitives.gray800,
+    muted: primitives.gray600, // Para texto promoção
     inverse: primitives.white,
-    brand: primitives.brand800, // #293ca0 (equivalent to #24389c in design)
-    sale: "#b90040", // Red color used for discounts and sale prices
+    promotion: primitives.red,
   },
   border: {
     default: primitives.gray300,
     subtle: primitives.gray200,
     focus: primitives.brand800,
+    strong: primitives.gray900,
   },
   action: {
     primary: primitives.brand800,
@@ -27,12 +26,7 @@ export const semanticTokens = {
     primaryPressed: primitives.brand900,
     secondary: primitives.brand100,
     secondaryHover: primitives.brand200,
-    favorite: "#b90040",
+    disabled: primitives.gray400,
   },
-  status: {
-    new: "#b90040", // NEW badge background
-    bestSeller: primitives.brand800, // BEST SELLER badge background
-    limitedEdition: "rgba(227, 226, 226, 0.9)", // Limited Edition badge background
-  },
-  divider: "#c5c5d4" // Top border of footer in design
+  divider: primitives.gray300,
 };

@@ -1,7 +1,7 @@
 export const primitives = {
   black: "#000000",
   white: "#ffffff",
-  
+
   brand900: "#00105c",
   brand850: "#08218a",
   brand800: "#293ca0",
@@ -12,6 +12,7 @@ export const primitives = {
   brand300: "#bac3ff",
   brand200: "#dee0ff",
   brand100: "#f0efff",
+  brand50: "FAF9F9",
 
   secondary900: "#400010",
   secondary850: "#670020",
@@ -33,5 +34,7 @@ export const primitives = {
   gray400: "#ababab",
   gray300: "#c7c6c6",
   gray200: "#e3e2e2",
-  gray100: "#f1f0f0"
+  gray100: "#f1f0f0",
+
+  red: "#b90040"
 };

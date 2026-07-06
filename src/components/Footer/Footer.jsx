@@ -6,7 +6,7 @@ import RssFeedIcon from '@mui/icons-material/RssFeed';
 import { styled } from '@mui/material/styles';
 
 const FooterLink = styled(Link)(({ theme }) => ({
-  color: '#454652',
+  color: theme.palette.text.secondary,
   fontSize: '12px',
   lineHeight: '16px',
   fontFamily: 'Roboto',
@@ -21,7 +21,7 @@ const FooterLink = styled(Link)(({ theme }) => ({
 }));
 
 const SocialIconButton = styled(Box)(({ theme }) => ({
-  color: '#454652',
+  color: theme.palette.text.secondary,
   cursor: 'pointer',
   display: 'flex',
   alignItems: 'center',
@@ -41,7 +41,7 @@ export default function Footer() {
       component="footer"
       sx={{
         width: '100%',
-        backgroundColor: '#efeeed',
+        backgroundColor: theme.palette.background.subtle,
         borderTop: `1px solid ${theme.palette.divider}`,
         padding: '33px 24px 32px 24px',
         boxSizing: 'border-box',
@@ -68,7 +68,7 @@ export default function Footer() {
               fontWeight: 700,
               fontSize: '16px',
               lineHeight: '28px',
-              color: '#1a1c1c',
+              color: theme.palette.text.primary,
               fontFamily: 'Roboto',
               letterSpacing: '0.15px',
             }}
@@ -80,12 +80,12 @@ export default function Footer() {
               fontWeight: 400,
               fontSize: '12px',
               lineHeight: '16px',
-              color: '#454652',
+              color: theme.palette.text.secondary,
               fontFamily: 'Roboto',
               letterSpacing: '0.4px',
             }}
           >
-            © 2024 ShopStream. All rights reserved.
+            © 2024 ShopStream. Todos os direitos reservados.
           </Typography>
         </Box>
 
@@ -99,10 +99,10 @@ export default function Footer() {
             alignItems: 'center',
           }}
         >
-          <FooterLink>Privacy Policy</FooterLink>
-          <FooterLink>Terms of Service</FooterLink>
-          <FooterLink>Help Center</FooterLink>
-          <FooterLink>Contact Us</FooterLink>
+          <FooterLink>Política de Privacidade</FooterLink>
+          <FooterLink>Termos de Serviço</FooterLink>
+          <FooterLink>Suporte</FooterLink>
+          <FooterLink>Contato</FooterLink>
         </Box>
 
         {/* Right Side: Social Media Icons */}
