@@ -23,7 +23,7 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onAddT
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', pt: '80px', pb: '64px' }}>
       <Box sx={{ width: '100%', maxWidth: '1280px', px: '24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        
+
         <Typography
           variant="h1"
           sx={{
@@ -35,18 +35,18 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onAddT
             mb: '24px'
           }}
         >
-          Shopping Cart
+          Selecionados
         </Typography>
 
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: '48px', alignItems: 'flex-start' }}>
-          
+
           {/* Cart Items List */}
           <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0, width: '100%' }}>
             {cartProducts.length === 0 ? (
               <Typography sx={{ color: theme.palette.text.muted }}>Your cart is empty.</Typography>
             ) : (
               cartProducts.map((item) => (
-                <CartItem 
+                <CartItem
                   key={item.id}
                   item={item}
                   onUpdateQuantity={onUpdateQuantity}

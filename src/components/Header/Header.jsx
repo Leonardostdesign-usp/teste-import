@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { Box, Typography, InputBase, Badge, IconButton, useTheme } from '@mui/material';
-/*import SearchIcon from '@mui/icons-material/Search';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';*/
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import { styled } from '@mui/material/styles';
 
@@ -21,17 +19,6 @@ const SearchContainer = styled(Box)(({ theme }) => ({
     borderColor: theme.palette.border.strong,
   },
 }));
-
-/*const SearchIconWrapper = styled(Box)(({ theme }) => ({
-  position: 'absolute',
-  left: '8px',
-  height: '100%',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: '#757684',
-  pointerEvents: 'none',
-}));*/
 
 const StyledInputBase = styled(InputBase)(({ theme }) => ({
   color: theme.palette.text.primary,
@@ -62,7 +49,7 @@ const NavLink = styled(Box, { shouldForwardProp: (prop) => prop !== 'active' })(
 }));
 
 
-export default function Header({ searchVal, onSearchChange, cartCount, onCartClick }) {
+export default function Header({ searchVal, onSearchChange, cartCount, onCartClick, onShopClick }) {
   const theme = useTheme();
 
   const [activeTab, setActiveTab] = useState('Loja');
@@ -174,7 +161,13 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
               <NavLink
                 key={tab}
                 active={activeTab === tab}
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  setActiveTab(tab);
+                  if (tab === 'Loja') {
+                    onShopClick();
+                    setActiveTab(tab);
+                  }
+                }}
               >
                 {tab}
               </NavLink>

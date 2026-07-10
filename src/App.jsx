@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Box, Snackbar, Alert } from '@mui/material';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom'; //React Router
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import Catalog from './pages/Catalog/Catalog.jsx';
@@ -22,7 +22,7 @@ export default function App() {
   // Cart state: array of { id, quantity }
   const [cartItems, setCartItems] = useState([
     { id: 'p1', quantity: 1 },
-    { id: 'p2', quantity: 1 } // Added some default items to match Figma
+    { id: 'p2', quantity: 1 } // Itens padrão
   ]);
 
   // Snackbar Notification State
@@ -80,6 +80,7 @@ export default function App() {
         onSearchChange={handleSearchChange}
         cartCount={cartCount}
         onCartClick={() => navigate('/cart')}
+        onShopClick={() => navigate('/')}
       />
 
       {/* Main Content Area - Routing */}
@@ -87,7 +88,12 @@ export default function App() {
         <Routes>
           <Route
             path="/"
-            element={<Catalog searchVal={searchVal} onAddToCart={handleAddToCart} />}
+            element={
+              <Catalog
+                searchVal={searchVal}
+                onAddToCart={handleAddToCart}
+              />
+            }
           />
           <Route
             path="/cart"

@@ -10,8 +10,7 @@ export default function OrderSummary({ cartProducts }) {
 
   const estimatedShipping = 12.50;
   const estimatedTax = subtotal * 0.08;
-  const discount = subtotal > 0 ? 43.90 : 0;
-  const total = subtotal + estimatedShipping + estimatedTax - discount;
+  const total = subtotal + estimatedShipping + estimatedTax;
 
   return (
     <Box
@@ -28,7 +27,7 @@ export default function OrderSummary({ cartProducts }) {
       <Typography sx={{ fontWeight: 700, fontSize: '20px', color: theme.palette.text.primary, mb: '24px', fontFamily: 'Roboto' }}>
         Order Summary
       </Typography>
-      
+
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px', mb: '25px', borderBottom: `1px solid ${theme.palette.border.default}`, pb: '25px' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Subtotal ({cartProducts.length} items)</Typography>
@@ -42,16 +41,6 @@ export default function OrderSummary({ cartProducts }) {
           <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Estimated Tax</Typography>
           <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.primary }}>${estimatedTax.toFixed(2)}</Typography>
         </Box>
-        
-        {discount > 0 && (
-          <Box sx={{ backgroundColor: 'rgba(63,81,181,0.1)', borderRadius: '4px', p: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: '12px', color: theme.palette.action.primary }}>SHOP10 applied</Typography>
-              <Typography sx={{ fontSize: '10px', color: '#bac3ff', letterSpacing: '1.5px' }}>10% discount on first order</Typography>
-            </Box>
-            <Typography sx={{ fontWeight: 500, fontSize: '14px', color: theme.palette.action.primary }}>-${discount.toFixed(2)}</Typography>
-          </Box>
-        )}
       </Box>
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: '32px' }}>

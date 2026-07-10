@@ -33,7 +33,7 @@ const FilterSectionTitle = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
   fontSize: '14px',
   lineHeight: '22px',
-  color: theme.palette.text.secondary, // #454652
+  color: theme.palette.text.secondary,
   letterSpacing: '0.1px',
   marginBottom: '8px',
 }));
@@ -41,7 +41,7 @@ const FilterSectionTitle = styled(Typography)(({ theme }) => ({
 const CheckboxLabel = styled(Typography)(({ theme }) => ({
   fontSize: '14px',
   lineHeight: '20px',
-  color: theme.palette.text.primary, // #1a1c1c
+  color: theme.palette.text.primary,
   letterSpacing: '0.25px',
 }));
 
@@ -56,7 +56,7 @@ export default function SidebarFilter({
 }) {
   const theme = useTheme();
 
-  const categories = ['Headphones', 'Smartwatches', 'Audio Systems', 'Accessories'];
+  const categories = ['Tecnologia', 'Periféricos', 'Acessórios', 'Gamer'];
 
   const handleCategoryToggle = (category) => {
     onCategoryChange(category);
@@ -85,23 +85,9 @@ export default function SidebarFilter({
 
   return (
     <FilterCard>
-      {/* Title */}
-      <Typography
-        variant="h3"
-        sx={{
-          fontSize: '20px',
-          fontWeight: 700,
-          lineHeight: '30px',
-          color: theme.palette.text.primary,
-          letterSpacing: '0.15px',
-        }}
-      >
-        Filters
-      </Typography>
-
       {/* Categories */}
       <Box>
-        <FilterSectionTitle variant="subtitle1">Categories</FilterSectionTitle>
+        <FilterSectionTitle variant="subtitle1">Categorias</FilterSectionTitle>
         <FormGroup sx={{ gap: '4px' }}>
           {categories.map((category) => (
             <Box
@@ -117,7 +103,7 @@ export default function SidebarFilter({
             >
               <Checkbox
                 checked={selectedCategories.includes(category)}
-                onChange={() => {}} // Click handled by parent Box
+                onChange={() => { }} // Clique vem do box-pai
                 inputProps={{ 'aria-label': category }}
               />
               <CheckboxLabel>{category}</CheckboxLabel>
@@ -128,13 +114,13 @@ export default function SidebarFilter({
 
       {/* Price Range */}
       <Box>
-        <FilterSectionTitle variant="subtitle1">Price Range</FilterSectionTitle>
+        <FilterSectionTitle variant="subtitle1">Preços</FilterSectionTitle>
         <Box sx={{ px: '8px', pt: '13px' }}>
           <Slider
             value={priceRange}
             onChange={handlePriceChange}
             min={0}
-            max={2000}
+            max={1000000}
             valueLabelDisplay="auto"
             aria-labelledby="range-slider"
           />
@@ -159,15 +145,15 @@ export default function SidebarFilter({
                 textAlign: 'right',
               }}
             >
-              ${priceRange[1] === 2000 ? '2,000+' : priceRange[1]}
+              ${priceRange[1] === 1000000 ? '1,000,000+' : priceRange[1]}
             </Typography>
           </Box>
         </Box>
       </Box>
 
-      {/* Rating */}
+      {/* Filtros por avaliação */}
       <Box>
-        <FilterSectionTitle variant="subtitle1">Rating</FilterSectionTitle>
+        <FilterSectionTitle variant="subtitle1">Rank</FilterSectionTitle>
         <RadioGroup
           value={selectedRating === null ? 0 : selectedRating}
           onChange={handleRatingToggle}
@@ -178,7 +164,7 @@ export default function SidebarFilter({
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               {renderStars(4)}
               <Typography sx={{ ml: '4px', fontSize: '14px', color: theme.palette.text.secondary }}>
-                & Up
+                & acima
               </Typography>
             </Box>
           </Box>
@@ -188,7 +174,7 @@ export default function SidebarFilter({
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               {renderStars(3)}
               <Typography sx={{ ml: '4px', fontSize: '14px', color: theme.palette.text.secondary }}>
-                & Up
+                & acima
               </Typography>
             </Box>
           </Box>
@@ -196,7 +182,7 @@ export default function SidebarFilter({
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%' }}>
             <Radio value={0} />
             <Typography sx={{ fontSize: '14px', color: theme.palette.text.secondary }}>
-              All Ratings
+              Todos os ranks
             </Typography>
           </Box>
         </RadioGroup>
@@ -204,7 +190,7 @@ export default function SidebarFilter({
 
       {/* Reset Filters Button */}
       <Button
-        variant="contained"
+        variant="text"
         color="primary"
         fullWidth
         onClick={onResetFilters}
@@ -217,7 +203,7 @@ export default function SidebarFilter({
           mt: '8px',
         }}
       >
-        RESET FILTERS
+        Cancelar
       </Button>
     </FilterCard>
   );

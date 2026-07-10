@@ -5,18 +5,19 @@ import SidebarFilter from '../../components/Filters/SidebarFilter.jsx';
 import ProductGrid from '../../components/ProductGrid/ProductGrid.jsx';
 import Pagination from '../../components/Pagination/Pagination.jsx';
 import { MOCK_PRODUCTS } from '../../constants/products.js';
+import Ad from '../../components/Ad/Ad.jsx'
 
 export default function Catalog({ searchVal, onAddToCart }) {
   const theme = useTheme();
 
   // State Management
-  const [products] = useState(MOCK_PRODUCTS);
-  const [selectedCategories, setSelectedCategories] = useState(['Headphones']);
-  const [priceRange, setPriceRange] = useState([0, 2000]);
+  const [products, setProducts] = useState(MOCK_PRODUCTS); //Prepara para futuras adições de produtos, mesmo que não tenha agora
+  const [selectedCategories, setSelectedCategories] = useState(['Tecnologia']);
+  const [priceRange, setPriceRange] = useState([0, 1000000]);
   const [selectedRating, setSelectedRating] = useState(4);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [sortBy, setSortBy] = useState('Price: Low to High');
+  const [sortBy, setSortBy] = useState('Baixo pra alto');
   const [sortAnchorEl, setSortAnchorEl] = useState(null);
 
   // Sort Menu Helpers
@@ -55,9 +56,9 @@ export default function Catalog({ searchVal, onAddToCart }) {
 
   const handleResetFilters = () => {
     setSelectedCategories([]);
-    setPriceRange([0, 2000]);
+    setPriceRange([0, 1000000]);
     setSelectedRating(null);
-    setSortBy('Price: Low to High');
+    setSortBy('Baixo pra alto');
     setCurrentPage(1);
   };
 
@@ -88,11 +89,11 @@ export default function Catalog({ searchVal, onAddToCart }) {
       );
     }
 
-    if (sortBy === 'Price: Low to High') {
+    if (sortBy === 'Baixo pra alto') {
       result.sort((a, b) => a.price - b.price);
-    } else if (sortBy === 'Price: High to Low') {
+    } else if (sortBy === 'Alto pra baixo') {
       result.sort((a, b) => b.price - a.price);
-    } else if (sortBy === 'Customer Rating') {
+    } else if (sortBy === 'Rank') {
       result.sort((a, b) => b.rating - a.rating);
     }
 
@@ -109,135 +110,148 @@ export default function Catalog({ searchVal, onAddToCart }) {
   }, [filteredAndSortedProducts, currentPage]);
 
   const displayedRangeText = useMemo(() => {
-    if (filteredAndSortedProducts.length === 0) return 'Showing 0 products';
+    if (filteredAndSortedProducts.length === 0) return '0 produtos';
     const start = (currentPage - 1) * ITEMS_PER_PAGE + 1;
     const end = Math.min(currentPage * ITEMS_PER_PAGE, filteredAndSortedProducts.length);
-    return `Showing ${start}-${end} of ${filteredAndSortedProducts.length} products`;
+    return `${start}-${end} de ${filteredAndSortedProducts.length} produtos`;
   }, [filteredAndSortedProducts, currentPage]);
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', pt: '80px', pb: '32px' }}>
-      <Box
-        sx={{
-          width: '100%',
-          maxWidth: '1280px',
-          px: '24px',
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'repeat(12, 1fr)' },
-          gap: '24px',
-          boxSizing: 'border-box'
-        }}
-      >
-        {/* Left Column: Sidebar Filters */}
-        <Box sx={{ gridColumn: { xs: 'span 12', md: 'span 3' } }}>
-          <SidebarFilter
-            selectedCategories={selectedCategories}
-            onCategoryChange={handleCategoryChange}
-            priceRange={priceRange}
-            onPriceRangeChange={handlePriceRangeChange}
-            selectedRating={selectedRating}
-            onRatingChange={handleRatingChange}
-            onResetFilters={handleResetFilters}
-          />
+    <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', pt: '32px', pb: '32px' }}>
+      <Box sx={{ gap: '32px', display: 'flex', flexDirection: 'column', width: '100%' }}> {/*Para anúncio*/}
+        {/* Anúncio Tigrinho */}
+        <Box sx={{ width: '100%', px: '24px', alignSelf: 'center', boxSizing: 'border-box' }}>
+          <Ad adId={'ad1'} height={"150px"} />
         </Box>
 
-        {/* Right Column: Grid and Pagination */}
-        <Box sx={{ gridColumn: { xs: 'span 12', md: 'span 9' }, display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          
-          {/* Header section of products grid */}
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px' }}>
-            <Box>
-              <Typography
-                variant="h2"
-                sx={{
-                  fontSize: '24px',
-                  fontWeight: 700,
-                  lineHeight: '32px',
-                  color: theme.palette.text.primary,
-                  fontFamily: 'Roboto'
-                }}
-              >
-                Premium Electronics
-              </Typography>
-              <Typography
-                sx={{
-                  fontSize: '14px',
-                  color: theme.palette.text.secondary,
-                  lineHeight: '20px',
-                  fontFamily: 'Roboto'
-                }}
-              >
-                {displayedRangeText}
-              </Typography>
-            </Box>
+        <Box //Grid
+          sx={{
+            width: '100%',
+            maxWidth: '1280px',
+            px: '24px',
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(12, 1fr)' },
+            gap: '24px',
+            boxSizing: 'border-box'
+          }}
+        >
 
-            {/* Sorting option select */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Typography sx={{ fontSize: '12px', color: theme.palette.text.muted, fontFamily: 'Roboto' }}>
-                Sort by:
-              </Typography>
-              <Button
-                onClick={handleSortClick}
-                endIcon={<KeyboardArrowDownIcon />}
-                sx={{
-                  textTransform: 'none',
-                  fontWeight: 500,
-                  fontSize: '14px',
-                  lineHeight: '22px',
-                  color: theme.palette.action.primary,
-                  fontFamily: 'Roboto',
-                  padding: '8px 0px 8px 12px',
-                  minWidth: 'auto',
-                  '&:hover': {
-                    backgroundColor: 'transparent',
-                    opacity: 0.8,
-                  }
-                }}
-              >
-                {sortBy}
-              </Button>
-              <Menu
-                anchorEl={sortAnchorEl}
-                open={Boolean(sortAnchorEl)}
-                onClose={() => handleSortClose(null)}
-                elevation={3}
-                sx={{
-                  '& .MuiPaper-root': {
-                    borderRadius: '4px',
-                    mt: '4px',
-                  }
-                }}
-              >
-                <MenuItem onClick={() => handleSortClose('Price: Low to High')} selected={sortBy === 'Price: Low to High'}>
-                  Price: Low to High
-                </MenuItem>
-                <MenuItem onClick={() => handleSortClose('Price: High to Low')} selected={sortBy === 'Price: High to Low'}>
-                  Price: High to Low
-                </MenuItem>
-                <MenuItem onClick={() => handleSortClose('Customer Rating')} selected={sortBy === 'Customer Rating'}>
-                  Customer Rating
-                </MenuItem>
-              </Menu>
-            </Box>
+          {/* Filtros */}
+          <Box sx={{ gridColumn: { xs: 'span 12', md: 'span 3' }, display: 'flex', flexDirection: 'column', gap: '32px' }}>
+            <SidebarFilter
+              selectedCategories={selectedCategories}
+              onCategoryChange={handleCategoryChange}
+              priceRange={priceRange}
+              onPriceRangeChange={handlePriceRangeChange}
+              selectedRating={selectedRating}
+              onRatingChange={handleRatingChange}
+              onResetFilters={handleResetFilters}
+            />
+
+            {/* Anúncio Bet Nacional */}
+            <Ad adId={'ad2'} height={"auto"} />
           </Box>
 
-          {/* Grid of Product Cards */}
-          <Box sx={{ minHeight: '400px', display: 'flex' }}>
-            <ProductGrid
-              products={paginatedProducts}
-              onAddToCart={onAddToCart}
-            />
-          </Box>
+          {/* Produtos e Paginação */}
+          <Box sx={{ gridColumn: { xs: 'span 12', md: 'span 9' }, display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
-          {/* Pagination Controls */}
-          {totalPages > 1 && (
-            <Pagination
-              page={currentPage}
-              count={totalPages}
-              onChange={handlePageChange}
-            />
-          )}
+            {/* Título do grid */}
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px' }}>
+              <Box>
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontSize: '24px',
+                    fontWeight: 700,
+                    lineHeight: '32px',
+                    color: theme.palette.text.primary,
+                    fontFamily: 'Roboto'
+                  }}
+                >
+                  Melhores eletrônicos
+                </Typography>
+                <Typography
+                  sx={{
+                    fontSize: '14px',
+                    color: theme.palette.text.secondary,
+                    lineHeight: '20px',
+                    fontFamily: 'Roboto'
+                  }}
+                >
+                  {displayedRangeText}
+                </Typography>
+              </Box>
+
+              {/* Sorting option select */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Button
+                  onClick={handleSortClick}
+                  endIcon={<KeyboardArrowDownIcon />}
+                  sx={{
+                    textTransform: 'none',
+                    fontWeight: 500,
+                    fontSize: '14px',
+                    lineHeight: '22px',
+                    color: theme.palette.action.primary,
+                    fontFamily: 'Roboto',
+                    padding: '8px 0px 8px 12px',
+                    minWidth: 'auto',
+                    '&:hover': {
+                      backgroundColor: 'transparent',
+                      opacity: 0.8,
+                    }
+                  }}
+                >
+                  {sortBy}
+                </Button>
+                <Menu
+                  anchorEl={sortAnchorEl}
+                  open={Boolean(sortAnchorEl)}
+                  onClose={() => handleSortClose(null)}
+                  elevation={3}
+                  sx={{
+                    '& .MuiPaper-root': {
+                      borderRadius: '4px',
+                      mt: '4px',
+                    }
+                  }}
+                >
+                  <MenuItem onClick={() => handleSortClose('Baixo pra alto')} selected={sortBy === 'Baixo pra alto'}>
+                    Alto pra baixo
+                  </MenuItem>
+                  <MenuItem onClick={() => handleSortClose('Alto pra baixo')} selected={sortBy === 'Alto pra baixo'}>
+                    Baixo pra alto
+                  </MenuItem>
+                  <MenuItem onClick={() => handleSortClose('Rank')} selected={sortBy === 'Rank'}>
+                    Rank
+                  </MenuItem>
+                </Menu>
+              </Box>
+            </Box>
+
+            {/* Grid of Product Cards */}
+            <Box sx={{ minHeight: '400px', display: 'flex' }}>
+              <ProductGrid
+                products={paginatedProducts}
+                onAddToCart={onAddToCart}
+              />
+            </Box>
+
+            <Ad adId={'ad1'} height={"300px"} />
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <Pagination
+                page={currentPage}
+                count={totalPages}
+                onChange={handlePageChange}
+              />
+            )}
+          </Box>
         </Box>
+        {/*<Box sx={{ width: '100%', px: '24px', alignSelf: 'center', boxSizing: 'border-box' }}>
+          <Ad adId={'ad1'} height={"300px"} />
+        </Box>*/}
       </Box>
     </Box>
   );

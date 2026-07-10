@@ -2,7 +2,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p1',
     name: 'StreamLine Pro X Headphones',
-    category: 'Headphones',
+    category: 'Tecnologia',
     description: 'Active noise canceling with 40-hour battery life and spatial audio.',
     price: 299.00,
     rating: 9.8,
@@ -11,7 +11,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p2',
     name: 'Vanguard Elite Series 4',
-    category: 'Smartwatches',
+    category: 'Tecnologia',
     description: 'Advanced biometric tracking with sapphire crystal display.',
     price: 449.00,
     rating: 9.6,
@@ -20,7 +20,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p3',
     name: 'EchoSense Walnut Hifi',
-    category: 'Audio Systems',
+    category: 'Tecnologia',
     description: 'Acoustic wood finish with dual-driver clarity and Bluetooth 5.3.',
     price: 189.50,
     rating: 9.4,
@@ -29,7 +29,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p4',
     name: 'Nebula Tab Ultra Slim',
-    category: 'Accessories',
+    category: 'Tecnologia',
     description: '144Hz OLED display with pro-grade pressure sensitive stylus support.',
     price: 899.00,
     rating: 9.8,
@@ -38,7 +38,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p5',
     name: 'Lumina RGB Mech Key',
-    category: 'Accessories',
+    category: 'Periféricos',
     description: 'Custom optical switches with hot-swappable PCB and macro support.',
     price: 159.00,
     rating: 9.2,
@@ -47,7 +47,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p6',
     name: 'OpticPro X1 Mirrorless',
-    category: 'Accessories',
+    category: 'Gamer',
     description: '45MP full-frame sensor with 8K video recording and AI tracking.',
     price: 1999.00,
     originalPrice: 2499.00,
@@ -57,7 +57,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p7',
     name: 'AcousticMax Over-Ear',
-    category: 'Headphones',
+    category: 'Periféricos',
     description: 'Studio-grade sound reproduction with ultra-comfortable memory foam pads.',
     price: 349.99,
     rating: 9.6,
@@ -66,7 +66,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p8',
     name: 'Apex Sport Watch Pro',
-    category: 'Smartwatches',
+    category: 'Acessórios',
     description: 'Rugged titanium shell with 100m water resistance and dual-band GPS.',
     price: 599.00,
     originalPrice: 699.00,
@@ -76,7 +76,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p9',
     name: 'SoundWave Compact Speaker',
-    category: 'Audio Systems',
+    category: 'Periféricos',
     description: 'Pocket-sized speaker with surprisingly deep bass and IPX7 waterproofing.',
     price: 79.99,
     rating: 9.0,
@@ -85,7 +85,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p10',
     name: 'ErgoType Split Keyboard',
-    category: 'Accessories',
+    category: 'Periféricos',
     description: 'Ergonomic split design with mechanical switches and custom tenting kit.',
     price: 249.00,
     rating: 9.5,
@@ -94,7 +94,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p11',
     name: 'AeroBuds True Wireless',
-    category: 'Headphones',
+    category: 'Acessórios',
     description: 'Featherlight earbuds with customizable touch tap actions and wireless charging case.',
     price: 129.00,
     rating: 9.1,
@@ -103,7 +103,7 @@ export const MOCK_PRODUCTS = [
   {
     id: 'p12',
     name: 'Pulse band Slim',
-    category: 'Smartwatches',
+    category: 'Gamer',
     description: 'Sleek health tracking band with continuous heart rate and sleep staging.',
     price: 99.00,
     rating: 9.7,
