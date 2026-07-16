@@ -41,7 +41,7 @@ export default function Footer() {
       component="footer"
       sx={{
         width: '100%',
-        backgroundColor: theme.palette.background.subtle,
+        backgroundColor: theme.palette.background.footer,
         borderTop: `1px solid ${theme.palette.divider}`,
         padding: '33px 24px 32px 24px',
         boxSizing: 'border-box',

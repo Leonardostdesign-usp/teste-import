@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
-import ProductGrid from '../../components/ProductGrid/ProductGrid.jsx';
 import CartItem from '../../components/CartItem/CartItem.jsx';
 import OrderSummary from '../../components/OrderSummary/OrderSummary.jsx';
 import { MOCK_PRODUCTS } from '../../constants/products.js';
+import Ad from '../../components/Ad/Ad.jsx'
 
-export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onAddToCart }) {
+export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem }) {
   const theme = useTheme();
 
   const cartProducts = useMemo(() => {
@@ -15,13 +15,8 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onAddT
     });
   }, [cartItems]);
 
-  // Complete Your Setup items
-  const recommendedProducts = useMemo(() => {
-    return MOCK_PRODUCTS.slice(3, 7); // Taking some products for the setup section
-  }, []);
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', pt: '80px', pb: '64px' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', pt: '48px', pb: '64px' }}>
       <Box sx={{ width: '100%', maxWidth: '1280px', px: '24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
         <Typography
@@ -38,12 +33,16 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onAddT
           Selecionados
         </Typography>
 
+        <Box sx={{ width: '100%', alignSelf: 'center', boxSizing: 'border-box' }}>
+          <Ad adId={'ad1'} height={"300px"} />
+        </Box>
+
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: '48px', alignItems: 'flex-start' }}>
 
-          {/* Cart Items List */}
+          {/* Itens */}
           <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0, width: '100%' }}>
             {cartProducts.length === 0 ? (
-              <Typography sx={{ color: theme.palette.text.muted }}>Your cart is empty.</Typography>
+              <Typography sx={{ color: theme.palette.text.muted }}>Vazio.</Typography>
             ) : (
               cartProducts.map((item) => (
                 <CartItem
@@ -56,18 +55,8 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onAddT
             )}
           </Box>
 
-          {/* Order Summary */}
+          {/* Componente "Order Summary" */}
           <OrderSummary cartProducts={cartProducts} />
-        </Box>
-
-        {/* Recommendation Section */}
-        <Box sx={{ mt: '40px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <Typography sx={{ fontWeight: 700, fontSize: '24px', color: theme.palette.text.primary }}>
-            Complete Your Setup
-          </Typography>
-          <Box sx={{ display: 'flex' }}>
-            <ProductGrid products={recommendedProducts} onAddToCart={onAddToCart} />
-          </Box>
         </Box>
       </Box>
     </Box>

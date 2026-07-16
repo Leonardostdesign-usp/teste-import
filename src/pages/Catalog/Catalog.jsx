@@ -117,11 +117,11 @@ export default function Catalog({ searchVal, onAddToCart }) {
   }, [filteredAndSortedProducts, currentPage]);
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', pt: '32px', pb: '32px' }}>
+    <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', pt: '48px', pb: '48px' }}>
       <Box sx={{ gap: '32px', display: 'flex', flexDirection: 'column', width: '100%' }}> {/*Para anúncio*/}
         {/* Anúncio Tigrinho */}
         <Box sx={{ width: '100%', px: '24px', alignSelf: 'center', boxSizing: 'border-box' }}>
-          <Ad adId={'ad1'} height={"150px"} />
+          <Ad adId={'ad4'} height={"300px"} />
         </Box>
 
         <Box //Grid
@@ -130,7 +130,7 @@ export default function Catalog({ searchVal, onAddToCart }) {
             maxWidth: '1280px',
             px: '24px',
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(12, 1fr)' },
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(12, 1fr)' }, //Usa sistema de breakpoints do MUI
             gap: '24px',
             boxSizing: 'border-box'
           }}

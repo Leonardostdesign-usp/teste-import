@@ -14,6 +14,7 @@ const theme = createTheme({
       subtle: semanticTokens.background.subtle,
       disabled: semanticTokens.background.disabled,
       highlight: semanticTokens.background.highlight,
+      footer: semanticTokens.background.footer,
     },
     border: {
       subtle: semanticTokens.border.subtle,
@@ -26,6 +27,7 @@ const theme = createTheme({
       muted: semanticTokens.text.muted,
       inverse: semanticTokens.text.inverse,
       promotion: semanticTokens.text.promotion,
+      danger: semanticTokens.text.promotion,
     },
     action: {
       primary: semanticTokens.action.primary,
@@ -34,7 +36,7 @@ const theme = createTheme({
       secondary: semanticTokens.action.secondary,
       secondaryHover: semanticTokens.action.secondaryHover,
     },
-    divider: semanticTokens.border.subtle,
+    divider: semanticTokens.border.default,
   },
   typography: {
     fontFamily: typography.fontFamily,

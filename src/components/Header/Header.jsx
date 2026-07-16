@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography, InputBase, Badge, IconButton, useTheme } from '@mui/material';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import ContrastRoundedIcon from '@mui/icons-material/ContrastRounded';
 import { styled } from '@mui/material/styles';
 
 const SearchContainer = styled(Box)(({ theme }) => ({
@@ -62,7 +63,6 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
       sx={{
         width: '100%',
         backgroundColor: theme.palette.background.default,
-        boxShadow: '0px 1px 1px rgba(0,0,0,0.05)',
         position: 'sticky',
         top: 0,
         zIndex: 1100,
@@ -80,14 +80,11 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
           justifyContent: 'space-between',
         }}
       >
-        {/* Lado esquerdo: Search e Actions */}
+        {/* Lado esquerdo: Pesquisa e ações */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
 
           {/* Campo de pesquisa */}
           <SearchContainer>
-            {/*<SearchIconWrapper>
-              <SearchIcon sx={{ fontSize: '15px' }} />
-            </SearchIconWrapper>*/}
             <StyledInputBase
               placeholder="Compre aqui!"
               inputProps={{ 'aria-label': 'search' }}
@@ -107,7 +104,7 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
               aria-label="cart"
               onClick={onCartClick}
               sx={{
-                padding: '4px',
+                padding: '6px',
                 borderRadius: '12px',
                 color: theme.palette.text.primary,
                 transition: 'background-color 0.2s',
@@ -118,17 +115,19 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
             >
               <Badge
                 badgeContent={cartCount}
+                showZero
                 sx={{
                   '& .MuiBadge-badge': {
                     backgroundColor: theme.palette.background.highlight,
+                    position: 'relative',
                     color: theme.palette.text.inverse,
                     fontSize: '10px',
                     height: '16px',
                     minWidth: '16px',
                     padding: '0 4px',
                     fontWeight: 400,
-                    top: -2,
-                    right: -2,
+                    top: 8,
+                    right: 8,
                   }
                 }}
               >
@@ -149,6 +148,19 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
               }}
             >
               <PersonOutlineIcon sx={{ width: '20px', height: '20px' }} />
+            </IconButton>
+
+            <IconButton
+              aria-label="dark-mode"
+              //onClick={}
+              sx={{
+                padding: '4px',
+                borderRadius: '12px',
+                color: theme.palette.text.primary,
+                transition: 'background-color 0.2s',
+              }}
+            >
+              <ContrastRoundedIcon sx={{ width: '20px', height: '20px' }} />
             </IconButton>
           </Box>
         </Box>

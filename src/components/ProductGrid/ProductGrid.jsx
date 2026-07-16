@@ -23,10 +23,10 @@ export default function ProductGrid({ products, onAddToCart }) {
             mb: 1
           }}
         >
-          No products found
+          Nenhum produto encontrado
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.muted' }}>
-          Try resetting your filters or adjusting your search term.
+          Tente reiniciar seus filtros ou ajustar sua pesquisa.
         </Typography>
       </Box>
     );

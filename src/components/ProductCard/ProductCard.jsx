@@ -2,10 +2,12 @@ import React from 'react';
 import { Box, Card, CardContent, CardMedia, Typography, IconButton, useTheme } from '@mui/material';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { styled } from '@mui/material/styles';
+import { useNavigate } from 'react-router-dom';
 
 const StyledCard = styled(Card)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
+  background: theme.palette.background.paper,
   height: '100%',
   position: 'relative',
   transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
@@ -56,9 +58,10 @@ export default function ProductCard({
   onAddToCart,
 }) {
   const theme = useTheme();
+  const navigate = useNavigate();
 
   return (
-    <StyledCard>
+    <StyledCard onClick={() => navigate('/product/' + id)}>
       {/* Área da imagem */}
       <ImageContainer>
         <CardMedia

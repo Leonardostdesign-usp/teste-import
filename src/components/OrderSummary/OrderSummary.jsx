@@ -1,8 +1,11 @@
 import React, { useMemo } from 'react';
 import { Box, Typography, Button, useTheme } from '@mui/material';
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { useNavigate } from 'react-router-dom';
 
 export default function OrderSummary({ cartProducts }) {
   const theme = useTheme();
+  const navigate = useNavigate();
 
   const subtotal = useMemo(() => {
     return cartProducts.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -24,47 +27,48 @@ export default function OrderSummary({ cartProducts }) {
         flexShrink: 0
       }}
     >
-      <Typography sx={{ fontWeight: 700, fontSize: '20px', color: theme.palette.text.primary, mb: '24px', fontFamily: 'Roboto' }}>
-        Order Summary
-      </Typography>
-
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px', mb: '25px', borderBottom: `1px solid ${theme.palette.border.default}`, pb: '25px' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
           <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Subtotal ({cartProducts.length} items)</Typography>
-          <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.primary }}>${subtotal.toFixed(2)}</Typography>
+          <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.promotion }}>R${subtotal.toFixed(2)}</Typography>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Estimated Shipping</Typography>
-          <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.primary }}>${estimatedShipping.toFixed(2)}</Typography>
+          <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Frete</Typography>
+          <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.promotion }}>R${estimatedShipping.toFixed(2)}</Typography>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Estimated Tax</Typography>
-          <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.primary }}>${estimatedTax.toFixed(2)}</Typography>
+          <Typography sx={{ fontSize: '16px', color: theme.palette.text.secondary }}>Impostos</Typography>
+          <Typography sx={{ fontSize: '16px', fontWeight: 500, color: theme.palette.text.promotion }}>R${estimatedTax.toFixed(2)}</Typography>
         </Box>
       </Box>
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: '32px' }}>
         <Typography sx={{ fontWeight: 700, fontSize: '16px', color: theme.palette.text.primary }}>Total</Typography>
-        <Typography sx={{ fontWeight: 700, fontSize: '24px', color: theme.palette.action.primary }}>${Math.max(0, total).toFixed(2)}</Typography>
+        <Typography sx={{ fontWeight: 700, fontSize: '24px', color: theme.palette.text.promotion }}>R${Math.max(0, total).toFixed(2)}</Typography>
       </Box>
 
       <Button
+        onClick={() => navigate('/signin')}
         fullWidth
-        variant="contained"
+        variant="text"
         sx={{
-          backgroundColor: theme.palette.action.primary,
-          py: '16px',
-          borderRadius: '12px',
+          padding: '0px',
+          borderRadius: '0px',
           fontWeight: 500,
           fontSize: '14px',
-          letterSpacing: '1.25px',
-          boxShadow: '0px 10px 15px -3px rgba(0,0,0,0.1), 0px 4px 6px -4px rgba(0,0,0,0.1)',
+          letterSpacing: '0px',
+          textTransform: 'none',
+          justifyContent: 'flex-start',
+          color: theme.palette.text.secondary,
+          gap: '8px',
           '&:hover': {
-            backgroundColor: theme.palette.action.primaryHover
+            backgroundColor: 'transparent',
+            textDecoration: 'underline'
           }
         }}
       >
-        Proceed to Checkout
+        Finalizar
+        <ArrowForwardRoundedIcon sx={{ width: '16px' }} />
       </Button>
     </Box>
   );

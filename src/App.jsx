@@ -1,10 +1,12 @@
 import React, { useState, useMemo } from 'react';
-import { Box, Snackbar, Alert } from '@mui/material';
+import { Box, Snackbar, Alert, useTheme } from '@mui/material';
 import { Routes, Route, useNavigate } from 'react-router-dom'; //React Router
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import Catalog from './pages/Catalog/Catalog.jsx';
 import Cart from './pages/Cart/Cart.jsx';
+import SignIn from './pages/Sign in/SignIn.jsx';
+import ProductDetail from './pages/ProductDetail/ProductDetail.jsx';
 import { MOCK_PRODUCTS } from './constants/products.js';
 
 /*
@@ -15,20 +17,22 @@ O App() tem 3 funções principais:
 */
 
 export default function App() {
+  const theme = useTheme();
+
   // State Management
   const navigate = useNavigate();
   const [searchVal, setSearchVal] = useState('');
 
-  // Cart state: array of { id, quantity }
+  // Armazena itens no carrinho
   const [cartItems, setCartItems] = useState([
     { id: 'p1', quantity: 1 },
     { id: 'p2', quantity: 1 } // Itens padrão
   ]);
 
-  // Snackbar Notification State
+  // Notificação Snackbar MUI
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' });
 
-  // Derived state for the header badge
+  // calcula a soma total de quantidades de todos os itens do carrinho para dps exibir no badge
   const cartCount = useMemo(() => {
     return cartItems.reduce((total, item) => total + item.quantity, 0);
   }, [cartItems]);
@@ -39,19 +43,19 @@ export default function App() {
   };
 
   // Cart Interactions
-  const handleAddToCart = (id) => {
+  const handleAddToCart = (id, quantity = 1) => {
     setCartItems(prev => {
       const existing = prev.find(item => item.id === id);
       if (existing) {
-        return prev.map(item => item.id === id ? { ...item, quantity: item.quantity + 1 } : item);
+        return prev.map(item => item.id === id ? { ...item, quantity: item.quantity + quantity } : item);
       }
-      return [...prev, { id, quantity: 1 }];
+      return [...prev, { id, quantity }];
     });
 
-    const productName = MOCK_PRODUCTS.find(p => p.id === id)?.name || 'Product';
+    const productName = MOCK_PRODUCTS.find(p => p.id === id)?.name || 'Produto';
     setSnackbar({
       open: true,
-      message: `Added ${productName} to your cart!`,
+      message: `Adicionado ${quantity}x ${productName} ao carrinho!`,
       severity: 'success'
     });
   };
@@ -73,7 +77,7 @@ export default function App() {
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#faf9f9' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: theme.palette.background.subtle }}>
       {/* Navigation Header */}
       <Header
         searchVal={searchVal}
@@ -102,6 +106,20 @@ export default function App() {
                 cartItems={cartItems}
                 onUpdateQuantity={handleUpdateQuantity}
                 onRemoveItem={handleRemoveItem}
+                onAddToCart={handleAddToCart}
+              />
+            }
+          />
+          <Route
+            path="/signin"
+            element={
+              <SignIn setCartItems={setCartItems} />
+            }
+          />
+          <Route
+            path="/product/:id"
+            element={
+              <ProductDetail
                 onAddToCart={handleAddToCart}
               />
             }

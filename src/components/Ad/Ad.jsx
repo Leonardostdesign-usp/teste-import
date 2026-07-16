@@ -12,19 +12,20 @@ const AdArea = styled(Box)(({ theme }) => ({
     alignSelf: 'center',
 }));
 
-export default function Ad({ adId, height }) {
+export default function Ad({ adId, height, sx, imgSx }) {
     const ad = ads.find(ad => ad.id === adId);
     if (!ad) return null;
 
     return (
-        <AdArea sx={{ height: height }}>
+        <AdArea sx={{ height: height, ...sx }}>
             <img
                 src={ad.image}
                 alt=""
                 style={{
                     width: '100%',
                     height: '100%',
-                    objectFit: 'cover'
+                    objectFit: 'cover',
+                    ...imgSx
                 }}
             />
         </AdArea>

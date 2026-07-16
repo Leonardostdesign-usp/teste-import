@@ -9,6 +9,18 @@ export const MOCK_ADS = [
     },
     {
         id: 'ad3',
-        image: 'ccccc'
+        image: '/assets/pousada.png'
     },
+    {
+        id: 'ad4',
+        image: '/assets/tigrinho2.png'
+    },
+    {
+        id: 'ad5',
+        image: '/assets/Elevar.png'
+    },
+    {
+        id: 'ad6',
+        image: '/assets/Timeless.png'
+    }
 ];

@@ -196,11 +196,19 @@ export default function SidebarFilter({
         onClick={onResetFilters}
         sx={{
           fontSize: '14px',
+          letterSpacing: '0px',
           fontWeight: 500,
+          color: theme.palette.text.secondary,
           lineHeight: '16px',
-          py: '8px',
-          letterSpacing: '0.7px',
+          padding: '8px 0px',
+          textTransform: 'none',
           mt: '8px',
+          borderRadius: '0px',
+          justifyContent: 'flex-start',
+          '&:hover': {
+            textDecoration: 'underline',
+            background: 'transparent',
+          }
         }}
       >
         Cancelar
