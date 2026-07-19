@@ -15,6 +15,7 @@ const theme = createTheme({
       disabled: semanticTokens.background.disabled,
       highlight: semanticTokens.background.highlight,
       footer: semanticTokens.background.footer,
+      darkMode: semanticTokens.background.darkMode,
     },
     border: {
       subtle: semanticTokens.border.subtle,

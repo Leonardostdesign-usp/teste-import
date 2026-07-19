@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Box, Typography, Button, IconButton, Grid, useTheme, Card, Fade } from '@mui/material';
+import { Box, Typography, Button, IconButton, Grid, Slider, useTheme, Card, Fade } from '@mui/material';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import AddIcon from '@mui/icons-material/Add';
-import RemoveIcon from '@mui/icons-material/Remove';
 import { styled } from '@mui/material/styles';
 import { MOCK_PRODUCTS } from '../../constants/products.js';
 import Ad from '../../components/Ad/Ad.jsx'
@@ -56,15 +54,6 @@ const SpecsCarrousel = styled(Box)(({ theme }) => ({
   justifyContent: 'space-between',
   padding: '0 24px',
   width: '100%',
-}));
-
-const QuantitySelector = styled(Box)(({ theme }) => ({
-  border: '1px solid #c5c5d4',
-  borderRadius: '4px',
-  display: 'flex',
-  alignItems: 'center',
-  overflow: 'hidden',
-  height: '48px',
 }));
 
 export default function ProductDetail({ onAddToCart }) {
@@ -119,15 +108,6 @@ export default function ProductDetail({ onAddToCart }) {
       setActiveSpecIndex((prev) => (prev === product.specifications.length - 1 ? 0 : prev + 1));
       setAnimateSpec(true);
     }, 150);
-  };
-
-  // Quantity updates
-  const handleDecreaseQty = () => {
-    setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
-  };
-
-  const handleIncreaseQty = () => {
-    setQuantity((prev) => prev + 1);
   };
 
   const currentSpec = product.specifications?.[activeSpecIndex] || null;
@@ -321,26 +301,29 @@ export default function ProductDetail({ onAddToCart }) {
         </Box>
 
         {/* Anúncio final */}
-        <Box sx={{ width: '100%', alignSelf: 'center', borderRadius: '2px', overflow: 'hidden', boxSizing: 'border-box' }}>
+        <Box sx={{ width: '100%', alignSelf: 'center', boxSizing: 'border-box' }}>
           <Ad adId={'ad5'} height={"Auto"} />
         </Box>
 
         {/* Área de compra */}
         <Box sx={{ display: 'flex', gap: 3, alignItems: 'center', justifyContent: 'center', py: 2 }}>
           {/* Controle de quantidade */}
-          <QuantitySelector>
-            <IconButton onClick={handleDecreaseQty} sx={{ px: 2, borderRadius: 0, height: '100%' }}>
-              <RemoveIcon sx={{ fontSize: '16px' }} />
-            </IconButton>
-            <Box sx={{ px: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Typography sx={{ fontWeight: 500, fontSize: '14px', color: '#1a1c1c', minWidth: '16px', textAlign: 'center' }}>
-                {quantity}
+          <Box sx={{ width: '200px', px: '8px' }}>
+            <Slider
+              value={quantity}
+              min={1}
+              max={99}
+              step={1}
+              onChange={(_, v) => setQuantity(v)}
+              valueLabelDisplay="auto"
+              aria-labelledby="quantity-slider"
+            />
+            <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', mt: '4px' }}>
+              <Typography sx={{ fontSize: '12px', color: theme.palette.text.muted, fontWeight: 400 }}>
+                {quantity} {quantity === 1 ? 'item' : 'itens'}
               </Typography>
             </Box>
-            <IconButton onClick={handleIncreaseQty} sx={{ px: 2, borderRadius: 0, height: '100%' }}>
-              <AddIcon sx={{ fontSize: '16px' }} />
-            </IconButton>
-          </QuantitySelector>
+          </Box>
 
           {/* Botão de compra */}
           <Button

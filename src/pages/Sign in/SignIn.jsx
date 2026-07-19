@@ -20,6 +20,8 @@ export default function SignIn({ setCartItems }) {
             gridTemplateColumns: { xs: '1fr', md: 'repeat(12, 1fr)' },
             gap: '24px',
             width: '100%',
+            maxWidth: '1280px',
+            alignSelf: 'center',
             p: '24px',
             boxSizing: 'border-box',
             height: '100%',

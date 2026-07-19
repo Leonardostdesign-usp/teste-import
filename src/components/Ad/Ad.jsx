@@ -8,6 +8,8 @@ const AdArea = styled(Box)(({ theme }) => ({
     position: 'relative',
     backgroundColor: theme.palette.background.subtle,
     width: '100%',
+    borderRadius: '4px',
+    overflow: 'hidden',
     display: 'flex',
     alignSelf: 'center',
 }));

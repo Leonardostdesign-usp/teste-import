@@ -1,9 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { Box, Typography, Menu, MenuItem, Button, useTheme } from '@mui/material';
+import { Box, Typography, Menu, MenuItem, Button, Slider, useTheme } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import SidebarFilter from '../../components/Filters/SidebarFilter.jsx';
 import ProductGrid from '../../components/ProductGrid/ProductGrid.jsx';
-import Pagination from '../../components/Pagination/Pagination.jsx';
 import { MOCK_PRODUCTS } from '../../constants/products.js';
 import Ad from '../../components/Ad/Ad.jsx'
 
@@ -118,7 +117,7 @@ export default function Catalog({ searchVal, onAddToCart }) {
 
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', pt: '48px', pb: '48px' }}>
-      <Box sx={{ gap: '32px', display: 'flex', flexDirection: 'column', width: '100%' }}> {/*Para anúncio*/}
+      <Box sx={{ gap: '32px', display: 'flex', flexDirection: 'column', width: '100%', maxWidth: '1280px' }}> {/*Para anúncio*/}
         {/* Anúncio Tigrinho */}
         <Box sx={{ width: '100%', px: '24px', alignSelf: 'center', boxSizing: 'border-box' }}>
           <Ad adId={'ad4'} height={"300px"} />
@@ -241,11 +240,18 @@ export default function Catalog({ searchVal, onAddToCart }) {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <Pagination
-                page={currentPage}
-                count={totalPages}
-                onChange={handlePageChange}
-              />
+              <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+                <Slider
+                  value={currentPage}
+                  min={1}
+                  max={totalPages}
+                  step={1}
+                  onChange={(_, v) => handlePageChange(null, v)}
+                  sx={{
+                    width: '50%'
+                  }}
+                />
+              </Box>
             )}
           </Box>
         </Box>

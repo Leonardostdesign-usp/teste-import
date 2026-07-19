@@ -7,6 +7,7 @@ export const semanticTokens = {
     subtle: primitives.gray100,
     highlight: primitives.red,
     footer: primitives.gray200,
+    darkMode: primitives.gray900,
   },
   text: {
     primary: primitives.gray900,

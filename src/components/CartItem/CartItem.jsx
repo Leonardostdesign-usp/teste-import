@@ -1,9 +1,7 @@
 import React from 'react';
-import { Box, Typography, IconButton, Button, useTheme } from '@mui/material';
+import { Box, Typography, Button, Slider, useTheme } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
-import AddIcon from '@mui/icons-material/Add';
-import RemoveIcon from '@mui/icons-material/Remove';
 
 export default function CartItem({ item, onUpdateQuantity, onRemoveItem }) {
   const theme = useTheme();
@@ -60,23 +58,21 @@ export default function CartItem({ item, onUpdateQuantity, onRemoveItem }) {
         </Box>
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: '16px' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', border: `1px solid ${theme.palette.border.default}`, borderRadius: '4px' }}>
-            <IconButton
-              size="small"
-              onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-              disabled={item.quantity <= 1}
-            >
-              <RemoveIcon fontSize="small" />
-            </IconButton>
-            <Typography sx={{ px: '16px', fontWeight: 500, fontSize: '14px', color: theme.palette.text.primary }}>
-              {item.quantity}
-            </Typography>
-            <IconButton
-              size="small"
-              onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-            >
-              <AddIcon fontSize="small" />
-            </IconButton>
+          <Box sx={{ width: '160px', px: '8px' }}>
+            <Slider
+              value={item.quantity}
+              min={1}
+              max={99}
+              step={1}
+              onChange={(_, v) => onUpdateQuantity(item.id, v)}
+              valueLabelDisplay="auto"
+              aria-labelledby="quantity-slider"
+            />
+            <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%', mt: '2px' }}>
+              <Typography sx={{ fontSize: '12px', color: theme.palette.text.muted, fontWeight: 400 }}>
+                {item.quantity} {item.quantity === 1 ? 'item' : 'itens'}
+              </Typography>
+            </Box>
           </Box>
           <Button
             startIcon={<DeleteOutlineIcon />}

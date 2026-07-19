@@ -22,6 +22,7 @@ export default function App() {
   // State Management
   const navigate = useNavigate();
   const [searchVal, setSearchVal] = useState('');
+  const [isDark, setIsDark] = useState(false);
 
   // Armazena itens no carrinho
   const [cartItems, setCartItems] = useState([
@@ -37,12 +38,17 @@ export default function App() {
     return cartItems.reduce((total, item) => total + item.quantity, 0);
   }, [cartItems]);
 
-  // Search input change handler
+  // Handler para input de pesquisa
   const handleSearchChange = (val) => {
     setSearchVal(val);
   };
 
-  // Cart Interactions
+  // Handler para dark mode
+  const handleDarkModeToggle = () => {
+    setIsDark(prev => !prev);
+  };
+
+  // Interações do carrinho
   const handleAddToCart = (id, quantity = 1) => {
     setCartItems(prev => {
       const existing = prev.find(item => item.id === id);
@@ -77,11 +83,12 @@ export default function App() {
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: theme.palette.background.subtle }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: isDark ? theme.palette.background.darkMode : theme.palette.background.subtle }}>
       {/* Navigation Header */}
       <Header
         searchVal={searchVal}
         onSearchChange={handleSearchChange}
+        onDarkModeToggle={handleDarkModeToggle}
         cartCount={cartCount}
         onCartClick={() => navigate('/cart')}
         onShopClick={() => navigate('/')}

@@ -50,7 +50,7 @@ const NavLink = styled(Box, { shouldForwardProp: (prop) => prop !== 'active' })(
 }));
 
 
-export default function Header({ searchVal, onSearchChange, cartCount, onCartClick, onShopClick }) {
+export default function Header({ searchVal, onDarkModeToggle, onSearchChange, cartCount, onCartClick, onShopClick }) {
   const theme = useTheme();
 
   const [activeTab, setActiveTab] = useState('Loja');
@@ -62,149 +62,143 @@ export default function Header({ searchVal, onSearchChange, cartCount, onCartCli
       component="header"
       sx={{
         width: '100%',
+        maxWidth: '1280px',
+        alignSelf: 'center',
         backgroundColor: theme.palette.background.default,
         position: 'sticky',
         top: 0,
         zIndex: 1100,
         display: 'flex',
-        justifyContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '16px 24px',
       }}
     >
-      <Box
-        sx={{
-          width: '100%',
-          maxWidth: '1280px',
-          padding: '16px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        {/* Lado esquerdo: Pesquisa e ações */}
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      {/* Lado esquerdo: Pesquisa e ações */}
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
 
-          {/* Campo de pesquisa */}
-          <SearchContainer>
-            <StyledInputBase
-              placeholder="Compre aqui!"
-              inputProps={{ 'aria-label': 'search' }}
-              value={searchVal}
-              onChange={(e) => onSearchChange(e.target.value)}
-              sx={{
-                '& .MuiInputBase-input': {
-                  textAlign: searchVal ? 'left' : 'center',
-                },
-              }}
-            />
-          </SearchContainer>
+        {/* Campo de pesquisa */}
+        <SearchContainer>
+          <StyledInputBase
+            placeholder="Compre aqui!"
+            inputProps={{ 'aria-label': 'search' }}
+            value={searchVal}
+            onChange={(e) => onSearchChange(e.target.value)}
+            sx={{
+              '& .MuiInputBase-input': {
+                textAlign: searchVal ? 'left' : 'center',
+              },
+            }}
+          />
+        </SearchContainer>
 
-          {/* Carrinho */}
-          <Box sx={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <IconButton
-              aria-label="cart"
-              onClick={onCartClick}
+        {/* Carrinho */}
+        <Box sx={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <IconButton
+            aria-label="cart"
+            onClick={onCartClick}
+            sx={{
+              padding: '6px',
+              borderRadius: '12px',
+              color: theme.palette.text.primary,
+              transition: 'background-color 0.2s',
+              '&:hover': {
+                backgroundColor: 'rgba(0, 0, 0, 0.04)',
+              }
+            }}
+          >
+            <Badge
+              badgeContent={cartCount}
+              showZero
               sx={{
-                padding: '6px',
-                borderRadius: '12px',
-                color: theme.palette.text.primary,
-                transition: 'background-color 0.2s',
-                '&:hover': {
-                  backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                '& .MuiBadge-badge': {
+                  backgroundColor: theme.palette.background.highlight,
+                  position: 'relative',
+                  color: theme.palette.text.inverse,
+                  fontSize: '10px',
+                  height: '16px',
+                  minWidth: '16px',
+                  padding: '0 4px',
+                  fontWeight: 400,
+                  top: 8,
+                  right: 8,
                 }
               }}
             >
-              <Badge
-                badgeContent={cartCount}
-                showZero
-                sx={{
-                  '& .MuiBadge-badge': {
-                    backgroundColor: theme.palette.background.highlight,
-                    position: 'relative',
-                    color: theme.palette.text.inverse,
-                    fontSize: '10px',
-                    height: '16px',
-                    minWidth: '16px',
-                    padding: '0 4px',
-                    fontWeight: 400,
-                    top: 8,
-                    right: 8,
-                  }
-                }}
-              >
-              </Badge>
-            </IconButton>
+            </Badge>
+          </IconButton>
 
-            {/* Profile Icon */}
-            <IconButton
-              aria-label="profile"
-              sx={{
-                padding: '4px',
-                borderRadius: '12px',
-                color: theme.palette.text.primary,
-                transition: 'background-color 0.2s',
-                '&:hover': {
-                  backgroundColor: theme.palette.background.subtle,
-                }
-              }}
-            >
-              <PersonOutlineIcon sx={{ width: '20px', height: '20px' }} />
-            </IconButton>
+          {/* Profile Icon */}
+          <IconButton
+            aria-label="profile"
+            sx={{
+              padding: '4px',
+              borderRadius: '12px',
+              color: theme.palette.text.primary,
+              transition: 'background-color 0.2s',
+              '&:hover': {
+                backgroundColor: theme.palette.background.subtle,
+              }
+            }}
+          >
+            <PersonOutlineIcon sx={{ width: '20px', height: '20px' }} />
+          </IconButton>
 
-            <IconButton
-              aria-label="dark-mode"
-              //onClick={}
-              sx={{
-                padding: '4px',
-                borderRadius: '12px',
-                color: theme.palette.text.primary,
-                transition: 'background-color 0.2s',
-              }}
-            >
-              <ContrastRoundedIcon sx={{ width: '20px', height: '20px' }} />
-            </IconButton>
-          </Box>
-        </Box>
-
-        {/* Lado direito: Logo e seções */}
-        {/* Seções */}
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-          <Box sx={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
-            {tabs.map((tab) => (
-              <NavLink
-                key={tab}
-                active={activeTab === tab}
-                onClick={() => {
-                  setActiveTab(tab);
-                  if (tab === 'Loja') {
-                    onShopClick();
-                    setActiveTab(tab);
-                  }
-                }}
-              >
-                {tab}
-              </NavLink>
-            ))}
-          </Box>
-
-          {/* Logo */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
-            <Typography
-              variant="h3"
-              sx={{
-                color: theme.palette.primary.main,
-                fontSize: '20px',
-                fontWeight: 700,
-                lineHeight: '30px',
-                fontFamily: 'Roboto',
-                //cursor: 'pointer', //Sem cursor para reforçar falta de interatividade
-                userSelect: 'none',
-              }}
-            >
-              ShopStream
-            </Typography>
-          </Box>
+          {/* Botão de tema  */}
+          <IconButton
+            aria-label="dark-mode"
+            onClick={onDarkModeToggle}
+            sx={{
+              padding: '4px',
+              borderRadius: '12px',
+              color: theme.palette.text.primary,
+              transition: 'background-color 0.2s',
+            }}
+          >
+            <ContrastRoundedIcon sx={{ width: '20px', height: '20px' }} />
+          </IconButton>
         </Box>
       </Box>
-    </Box >
+
+      {/* Lado direito: Logo e seções */}
+      {/* Seções */}
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+        <Box sx={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+          {tabs.map((tab) => (
+            <NavLink
+              key={tab}
+              active={activeTab === tab}
+              onClick={() => {
+                setActiveTab(tab);
+                if (tab === 'Loja') {
+                  onShopClick();
+                  setActiveTab(tab);
+                }
+              }}
+            >
+              {tab}
+            </NavLink>
+          ))}
+        </Box>
+
+        {/* Logo */}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+          <Typography
+            variant="h3"
+            sx={{
+              color: theme.palette.primary.main,
+              fontSize: '20px',
+              fontWeight: 700,
+              lineHeight: '30px',
+              fontFamily: 'Roboto',
+              //cursor: 'pointer', //Sem cursor para reforçar falta de interatividade
+              userSelect: 'none',
+            }}
+          >
+            ShopStream
+          </Typography>
+        </Box>
+      </Box>
+    </Box>
   );
 }
