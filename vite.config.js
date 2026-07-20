@@ -5,8 +5,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
+    host: true,        // bind to 0.0.0.0 so Codespaces can forward the port
     port: 3000,
-    open: true,
-    allowedHosts: ['.csb.app']
+    open: false,        // no local browser inside the container to "open"
+    allowedHosts: ['.app.github.dev'] // Codespaces' forwarding domain, not .csb.app
   }
 });
