@@ -17,12 +17,11 @@ export default function ServiceTerms({ open, onClose, onAccept }) {
   const [hasRead, setHasRead] = useState(false);
   const contentRef = useRef(null);
 
-  // Reset progress when modal opens
+  // Resetar progresso quando modal abrir
   useEffect(() => {
     if (open) {
       setHasRead(false);
-      // Wait for Dialog to render, then check if content is scrollable.
-      // If the content is somehow already fully visible, allow acceptance immediately.
+      // Esperar renderizar o dialog, então verificar se o conteúdo é rolavel. Se o conteúdo estiver totalmente visível, permitir aceitação imediatamente.
       setTimeout(() => {
         if (contentRef.current) {
           const { scrollHeight, clientHeight } = contentRef.current;
@@ -38,7 +37,7 @@ export default function ServiceTerms({ open, onClose, onAccept }) {
     const target = e.currentTarget;
     if (target) {
       const { scrollTop, scrollHeight, clientHeight } = target;
-      // We allow a small error margin of 5px to avoid issues with browser zoom/subpixel rendering.
+      // Mrgem de erro de 5px para evitar problemas de zoom/renderização do navegador.
       if (scrollHeight - scrollTop <= clientHeight + 5) {
         setHasRead(true);
       }
@@ -90,7 +89,7 @@ export default function ServiceTerms({ open, onClose, onAccept }) {
         </IconButton>
       </DialogTitle>
 
-      {/* Content */}
+      {/* Conteúdo */}
       <DialogContent
         ref={contentRef}
         onScroll={handleScroll}
@@ -177,7 +176,7 @@ export default function ServiceTerms({ open, onClose, onAccept }) {
         </Box>
       </DialogContent>
 
-      {/* Footer Actions */}
+      {/* Ações do footer */}
       <DialogActions
         sx={{
           p: 2,

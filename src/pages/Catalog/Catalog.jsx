@@ -181,7 +181,7 @@ export default function Catalog({ searchVal, onAddToCart }) {
                 </Typography>
               </Box>
 
-              {/* Sorting option select */}
+              {/* Ordenação */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Button
                   onClick={handleSortClick}
@@ -228,7 +228,7 @@ export default function Catalog({ searchVal, onAddToCart }) {
               </Box>
             </Box>
 
-            {/* Grid of Product Cards */}
+            {/* Grid de produtos */}
             <Box sx={{ minHeight: '400px', display: 'flex' }}>
               <ProductGrid
                 products={paginatedProducts}
@@ -238,7 +238,7 @@ export default function Catalog({ searchVal, onAddToCart }) {
 
             <Ad adId={'ad1'} height={"300px"} />
 
-            {/* Pagination Controls */}
+            {/* Controles de paginação */}
             {totalPages > 1 && (
               <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
                 <Slider

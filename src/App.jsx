@@ -84,7 +84,7 @@ export default function App() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: isDark ? theme.palette.background.darkMode : theme.palette.background.subtle }}>
-      {/* Navigation Header */}
+      {/* Header de navegação */}
       <Header
         searchVal={searchVal}
         onSearchChange={handleSearchChange}
@@ -94,7 +94,7 @@ export default function App() {
         onShopClick={() => navigate('/')}
       />
 
-      {/* Main Content Area - Routing */}
+      {/* Área de conteúdo - Routing */}
       <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Routes>
           <Route
@@ -134,10 +134,10 @@ export default function App() {
         </Routes>
       </Box>
 
-      {/* Footer component */}
+      {/* Footer */}
       <Footer />
 
-      {/* Interactive Feedback Toast */}
+      {/* Snackbar de feedback */}
       <Snackbar
         open={snackbar.open}
         autoHideDuration={4000}

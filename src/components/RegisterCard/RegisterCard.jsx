@@ -6,17 +6,10 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useNavigate } from 'react-router-dom';
 import ServiceTerms from '../ServiceTerms/ServiceTerms.jsx';
 
-/*
-Falta:
-- Mudar texto termos
-- Tirar scroll do modal de termos
-- Tirar texto "role até o final"
-*/
-
 export default function RegisterCard({ setCartItems }) {
     const theme = useTheme();
     const navigate = useNavigate();
-    const anos = Array.from({ length: 2027 }, (_, i) => i); //anotar Array.from
+    const anos = Array.from({ length: 2027 }, (_, i) => i);
     const [age, setAge] = React.useState('');
     const handleChange = (event) => setAge(event.target.value);
 
@@ -187,7 +180,7 @@ export default function RegisterCard({ setCartItems }) {
                 </Button>
             </Box>
 
-            {/* Service Terms Modal */}
+            {/* Modal de Termos de Serviço */}
             <ServiceTerms
                 open={modalOpen}
                 onClose={() => setModalOpen(false)}

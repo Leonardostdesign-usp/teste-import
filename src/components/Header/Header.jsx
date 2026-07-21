@@ -128,7 +128,7 @@ export default function Header({ searchVal, onDarkModeToggle, onSearchChange, ca
             </Badge>
           </IconButton>
 
-          {/* Profile Icon */}
+          {/* Ícone de perfil */}
           <IconButton
             aria-label="profile"
             sx={{

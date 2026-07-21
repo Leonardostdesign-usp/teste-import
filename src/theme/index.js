@@ -3,7 +3,7 @@ import { semanticTokens } from './semantic.js';
 import { typography } from './typography.js';
 
 const theme = createTheme({
-  palette: { //Dá pra eu trocar tudo aqui pelos primitives e foda-se
+  palette: {
     primary: {
       main: semanticTokens.action.primary,
       //contrastText: semanticTokens.text.inverse,

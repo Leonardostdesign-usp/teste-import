@@ -8,7 +8,6 @@ import { styled } from '@mui/material/styles';
 import { MOCK_PRODUCTS } from '../../constants/products.js';
 import Ad from '../../components/Ad/Ad.jsx'
 
-// Styled components to match Figma and maintain consistency with the MUI theme
 const ImageContainer = styled(Box)(({ theme }) => ({
   backgroundColor: '#f4f3f3',
   borderRadius: '4px',
@@ -61,7 +60,7 @@ export default function ProductDetail({ onAddToCart }) {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  // Find product by id
+  // Achar produto por id
   const product = MOCK_PRODUCTS.find((p) => p.id === id);
 
   // States
@@ -70,7 +69,7 @@ export default function ProductDetail({ onAddToCart }) {
   const [quantity, setQuantity] = useState(1);
   const [animateSpec, setAnimateSpec] = useState(true);
 
-  // Scroll to top when loading a product
+  // Rolar pro topo quando tiver carregando produto
   useEffect(() => {
     window.scrollTo(0, 0);
     if (product) {
@@ -93,7 +92,7 @@ export default function ProductDetail({ onAddToCart }) {
     );
   }
 
-  // Specifications navigation
+  // Navegação específica
   const handlePrevSpec = () => {
     setAnimateSpec(false);
     setTimeout(() => {
@@ -116,9 +115,9 @@ export default function ProductDetail({ onAddToCart }) {
     <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', py: '48px' }}>
       <Box sx={{ width: '100%', maxWidth: '1280px', px: '24px', display: 'flex', flexDirection: 'column', gap: '48px', boxSizing: 'border-box' }}>
 
-        {/* Product Details Section: Image and Purchase selection */}
+        {/* Seção de detalhes do produto */}
         <Grid container spacing={8}>
-          {/* Left Column: Product Image */}
+          {/* Imagem do produto */}
           <Grid item xs={12} md={6}>
             <ImageContainer>
               <img
@@ -132,7 +131,7 @@ export default function ProductDetail({ onAddToCart }) {
             </ImageContainer>
           </Grid>
 
-          {/* Right Column: Information & Controls */}
+          {/* Informação e controles */}
           <Grid item xs={12} md={6} sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <Box sx={{ mb: 2 }}>
               <Typography
@@ -149,7 +148,7 @@ export default function ProductDetail({ onAddToCart }) {
                 {product.name}
               </Typography>
 
-              {/* Rating and Reviews count */}
+              {/* Nota */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
                 <Typography
                   sx={{
@@ -169,7 +168,7 @@ export default function ProductDetail({ onAddToCart }) {
               </Box>
             </Box>
 
-            {/* Prices */}
+            {/* Preços */}
             <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 2, mb: 3 }}>
               <Typography
                 sx={{
@@ -195,7 +194,7 @@ export default function ProductDetail({ onAddToCart }) {
               )}
             </Box>
 
-            {/* Product Description */}
+            {/* Descrição do produto */}
             <Typography
               sx={{
                 color: '#454652',

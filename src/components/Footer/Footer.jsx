@@ -61,7 +61,7 @@ export default function Footer() {
           justifyContent: 'space-between',
         }}
       >
-        {/* Left Side: Brand and Copyright */}
+        {/* Lado esquerdo: Marca e Copyright */}
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: { xs: 'center', md: 'flex-start' } }}>
           <Typography
             sx={{
@@ -89,7 +89,7 @@ export default function Footer() {
           </Typography>
         </Box>
 
-        {/* Center: Legal Links */}
+        {/* Centro: Links legais */}
         <Box
           sx={{
             display: 'flex',
@@ -105,7 +105,7 @@ export default function Footer() {
           <FooterLink>Contato</FooterLink>
         </Box>
 
-        {/* Right Side: Social Media Icons */}
+        {/* Lado direito: Ícones de redes sociais */}
         <Box sx={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
           <SocialIconButton>
             <LanguageIcon sx={{ fontSize: '20px' }} />

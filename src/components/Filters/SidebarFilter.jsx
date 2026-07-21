@@ -85,7 +85,7 @@ export default function SidebarFilter({
 
   return (
     <FilterCard>
-      {/* Categories */}
+      {/* Categorias */}
       <Box>
         <FilterSectionTitle variant="subtitle1">Categorias</FilterSectionTitle>
         <FormGroup sx={{ gap: '4px' }}>
@@ -112,7 +112,7 @@ export default function SidebarFilter({
         </FormGroup>
       </Box>
 
-      {/* Price Range */}
+      {/* Faixa de preço */}
       <Box>
         <FilterSectionTitle variant="subtitle1">Preços</FilterSectionTitle>
         <Box sx={{ px: '8px', pt: '13px' }}>
@@ -188,7 +188,7 @@ export default function SidebarFilter({
         </RadioGroup>
       </Box>
 
-      {/* Reset Filters Button */}
+      {/* Botão de resetar filtros */}
       <Button
         variant="text"
         color="primary"
